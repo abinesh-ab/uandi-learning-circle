@@ -106,7 +106,7 @@ export default function TopNavbar({ activeMode, showMode, activeDeck, switchDeck
 
       {/* ── Global Nav ──────────────────────────────────── */}
       <nav className="flex items-center gap-1 bg-slate-100/90 border border-slate-200/80 px-1.5 py-1 rounded-full shadow-inner overflow-x-auto max-w-[55vw] sm:max-w-none scrollbar-none">
-        {navItems.map(({ id, label, emoji }) => (
+        {navItems.map(({ id, label, emoji, isNew }) => (
           <button
             key={id}
             onClick={() => showMode(id)}
@@ -114,6 +114,11 @@ export default function TopNavbar({ activeMode, showMode, activeDeck, switchDeck
           >
             <span>{emoji}</span>
             <span className="hidden sm:inline">{label}</span>
+            {isNew && (
+              <span className="hidden md:inline px-1.5 py-0.5 rounded-full bg-[#6FBE4B] text-white text-[9px] font-black uppercase tracking-wider leading-none">
+                NEW
+              </span>
+            )}
           </button>
         ))}
       </nav>
