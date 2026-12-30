@@ -15,7 +15,6 @@ import {
 import OpenVisionBoardEditor from './editor/OpenVisionBoardEditor'
 import GuidedInspirationHub from './inspiration/GuidedInspirationHub'
 import ActionSpace from './action-space/ActionSpace'
-import QuickBuildWizard from './quickbuild/QuickBuildWizard'
 
 const NAV_TABS = [
   { id: 'my-vision', label: 'My Vision', icon: Sparkles },
@@ -77,7 +76,8 @@ export default function DreamscapeLayout() {
     setActiveMember(member)
 
     if (!existing) {
-      setFlowStep('quickbuild')
+      // Enter Studio canvas directly (no Quick Build wizard)
+      openDirectBuilder([])
       return
     }
 
@@ -156,30 +156,6 @@ export default function DreamscapeLayout() {
     setEditorPassword('')
     setEditorReadOnly(false)
     setFlowStep('collective-editor')
-  }
-
-  // Render Quick Build 2.0 Wizard
-  if (flowStep === 'quickbuild' && activeMember) {
-    return (
-      <div className="dreamscape-root min-h-full pb-16">
-        <QuickBuildWizard
-          member={activeMember}
-          lcSlug={activeLc}
-          onBack={() => {
-            setFlowStep(null)
-            loadSummaries()
-          }}
-          onSaved={() => loadSummaries()}
-          onOpenStudio={({ board, elements }) => {
-            setEditorBoard(board)
-            setEditorElements(elements)
-            setEditorPassword('')
-            setEditorReadOnly(false)
-            setFlowStep('editor')
-          }}
-        />
-      </div>
-    )
   }
 
   // Render active Canvas Editor (Personal OR Collective)

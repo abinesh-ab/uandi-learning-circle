@@ -151,6 +151,7 @@ export default function OpenVisionBoardEditor({
             memberName: member?.name,
             lcSlug,
             title: title.trim() || 'My Vision',
+            format: formatId,
             backgroundConfig,
             thumbnailUrl: thumb,
             elements: elState.elements,
@@ -475,19 +476,21 @@ export default function OpenVisionBoardEditor({
         {/* Right actions */}
         <div className="flex items-center gap-1.5 shrink-0">
           {!readOnly && (
-            <select
-              value={formatId}
-              onChange={(e) => setFormatId(e.target.value)}
-              aria-label="Board ratio"
-              title="Change board size & ratio"
-              className="px-2 py-1.5 rounded-xl bg-[#F8F5ED] border border-[#213D62]/15 text-[11px] font-bold text-[#213D62] focus:outline-none cursor-pointer"
-            >
-              {BOARD_FORMATS.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {f.emoji} {f.name}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                value={formatId}
+                onChange={(e) => setFormatId(e.target.value)}
+                aria-label="Canvas Size"
+                title="Canvas Size & Aspect Ratio"
+                className="px-2.5 py-1.5 rounded-xl bg-[#F8F5ED] border border-[#213D62]/15 text-[11px] font-bold text-[#213D62] focus:outline-none cursor-pointer"
+              >
+                {BOARD_FORMATS.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.emoji} Canvas Size: {f.name} ({f.exportWidth}×{f.exportHeight})
+                  </option>
+                ))}
+              </select>
+            </div>
           )}
           {!readOnly && (
             <button
