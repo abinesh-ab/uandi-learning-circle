@@ -15,6 +15,7 @@ import {
 import OpenVisionBoardEditor from './editor/OpenVisionBoardEditor'
 import GuidedInspirationHub from './inspiration/GuidedInspirationHub'
 import ActionSpace from './action-space/ActionSpace'
+import DreamscapeStartPage from './DreamscapeStartPage'
 
 const NAV_TABS = [
   { id: 'my-vision', label: 'My Vision', icon: Sparkles },
@@ -30,7 +31,7 @@ export default function DreamscapeLayout() {
     [allTeams, activeLc]
   )
 
-  const [section, setSection] = useState('my-vision') // 'my-vision' | 'collective' | 'action'
+  const [section, setSection] = useState('start') // 'start' | 'my-vision' | 'inspire' | 'collective' | 'action'
   const [summaries, setSummaries] = useState([])
   const [loadingList, setLoadingList] = useState(true)
   const [cloudSynced, setCloudSynced] = useState(false)
@@ -226,6 +227,25 @@ export default function DreamscapeLayout() {
         </div>
       </div>
 
+      {/* ── LANDING PAGE: Option A (Create) or Option B (Inspire Me) ── */}
+      {section === 'start' && !flowStep && (
+        <DreamscapeStartPage
+          onCreateVision={() => setSection('my-vision')}
+          onInspireMe={() => setSection('inspire')}
+        />
+      )}
+
+      {/* ── OPTIONAL INSPIRATION & DISCOVERY HUB ── */}
+      {section === 'inspire' && !flowStep && (
+        <GuidedInspirationHub
+          onAddItem={(item) => handlePickInspiration(item)}
+          onOpenCanvas={() => {
+            setActiveMember({ id: `guest-${Date.now()}`, name: 'My Vision' })
+            openDirectBuilder(editorElements)
+          }}
+        />
+      )}
+
       {/* ── FLOW: 2-option creation entry (NO templates/forms!) ── */}
       {section === 'my-vision' && flowStep === 'choose' && activeMember && (
         <div className="max-w-3xl mx-auto px-4 py-12 space-y-8 text-center animate-fade-in">
@@ -333,7 +353,29 @@ export default function DreamscapeLayout() {
               <Loader2 className="w-7 h-7 animate-spin text-[#213D62]" />
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            <div className="space-y-6">
+              {/* Visitor / Non-LC Member Option */}
+              <div className="dreamscape-paper-card rounded-3xl p-5 sm:p-6 bg-[#F5E6A8]/35 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <h3 className="dreamscape-display text-xl font-bold text-[#213D62]">
+                    Create Your Own Vision Board ✨
+                  </h3>
+                  <p className="text-xs text-[#30343B]/75 mt-0.5">
+                    Visiting or outside the LC member list? Start your own independent board and download it as a high-res PNG or PDF. (Saves in this browser.)
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    setActiveMember({ id: `visitor-${Date.now()}`, name: 'My Vision' })
+                    openDirectBuilder([])
+                  }}
+                  className="px-5 py-2.5 rounded-xl bg-[#213D62] hover:bg-[#1a3150] text-white text-xs font-bold shrink-0"
+                >
+                  Start My Own Board →
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
               {teamMembers.map((member, idx) => {
                 const board = boardByMember[member.id]
                 const hasBoard = Boolean(board)
@@ -416,6 +458,7 @@ export default function DreamscapeLayout() {
                   </div>
                 )
               })}
+              </div>
             </div>
           )}
         </div>

@@ -97,4 +97,58 @@ export const SAMPLE_BOARDS_2 = [
       },
     ],
   },
+  {
+    id: 'sample-comfort-zone',
+    name: 'The Life Beyond My Comfort Zone',
+    word: 'Courage',
+    subtitle: 'New experiences, confidence & bold firsts',
+    firstStep: 'Say yes to one unfamiliar event this month',
+    dreams: [
+      {
+        title: 'Speak at an open mic',
+        deadline: 'July 2027',
+        why: 'Stop letting fear of judgement silence my voice.',
+        image_url: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Camp under the stars',
+        deadline: 'October 2027',
+        why: 'Experience nature away from city noise.',
+        image_url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Learn to swim',
+        deadline: 'August 2027',
+        why: 'Turn a childhood hesitation into confidence.',
+        image_url: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80',
+      },
+    ],
+  },
+  {
+    id: 'sample-own-future',
+    name: 'Building My Own Future',
+    word: 'Ownership',
+    subtitle: 'Career, financial independence & personal projects',
+    firstStep: 'Track every rupee for 7 days',
+    dreams: [
+      {
+        title: '6-month emergency fund',
+        deadline: 'November 2027',
+        why: 'Give myself calm and freedom to make bold choices.',
+        image_url: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Launch a personal side project',
+        deadline: 'September 2027',
+        why: 'Build something real that 50 people actually use.',
+        image_url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        title: 'Weekly mentor coffee',
+        deadline: 'Ongoing 2027',
+        why: 'Learn directly from people 5 years ahead of me.',
+        image_url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80',
+      },
+    ],
+  },
 ]

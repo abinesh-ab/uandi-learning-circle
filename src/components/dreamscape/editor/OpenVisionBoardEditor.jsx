@@ -78,7 +78,7 @@ export default function OpenVisionBoardEditor({
     board?.background_config || { type: 'paper', color: '#F8F5ED', pattern: 'dots' }
   )
   const [isProtected, setIsProtected] = useState(Boolean(board?.is_protected))
-  const [formatId, setFormatId] = useState(board?.format || 'a4')
+  const [formatId, setFormatId] = useState(board?.format || 'desktop')
   const [currentPassword, setCurrentPassword] = useState(unlockedPassword || '')
   const [boardId, setBoardId] = useState(board?.id || null)
 

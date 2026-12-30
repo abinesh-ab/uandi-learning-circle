@@ -449,20 +449,33 @@ export default function CanvasStage({
   const wrapperRef = useRef(null)
   const trRef = useRef(null)
   const nodeRefs = useRef({})
-  const [scale, setScale] = useState(0.75)
+  const [viewSize, setViewSize] = useState({ width: 900, height: 600 })
+  const [zoom, setZoom] = useState(0.75)
+  const [pan, setPan] = useState({ x: 40, y: 24 })
+
+  const fitToScreen = (vw = viewSize.width, vh = viewSize.height) => {
+    const nextZoom = Math.min((vw - 48) / stageW, (vh - 48) / stageH, 1.15)
+    const clamped = Math.max(0.25, nextZoom)
+    setZoom(clamped)
+    setPan({
+      x: Math.round((vw - stageW * clamped) / 2),
+      y: Math.round((vh - stageH * clamped) / 2),
+    })
+  }
 
   useEffect(() => {
     const compute = () => {
       if (!wrapperRef.current) return
       const rect = wrapperRef.current.getBoundingClientRect()
-      const maxW = Math.max(280, rect.width - 24)
-      const maxH = Math.max(220, rect.height - 24)
-      const next = Math.min(maxW / stageW, maxH / stageH, 1)
-      setScale(next)
+      const vw = Math.max(320, rect.width)
+      const vh = Math.max(240, rect.height)
+      setViewSize({ width: vw, height: vh })
+      fitToScreen(vw, vh)
     }
     compute()
     window.addEventListener('resize', compute)
     return () => window.removeEventListener('resize', compute)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stageW, stageH])
 
   useEffect(() => {
@@ -482,96 +495,156 @@ export default function CanvasStage({
     else delete nodeRefs.current[id]
   }
 
+  const handleWheel = (e) => {
+    e.evt.preventDefault()
+    const stage = stageRef?.current
+    if (!stage) return
+    const oldScale = zoom
+    const pointer = stage.getPointerPosition() || { x: viewSize.width / 2, y: viewSize.height / 2 }
+    const mousePointTo = {
+      x: (pointer.x - pan.x) / oldScale,
+      y: (pointer.y - pan.y) / oldScale,
+    }
+    const direction = e.evt.deltaY > 0 ? -1 : 1
+    const newScale = Math.min(2.5, Math.max(0.25, oldScale * (direction > 0 ? 1.08 : 0.92)))
+    setZoom(newScale)
+    setPan({
+      x: pointer.x - mousePointTo.x * newScale,
+      y: pointer.y - mousePointTo.y * newScale,
+    })
+  }
+
   return (
-    <div
-      ref={wrapperRef}
-      className="w-full h-full flex items-center justify-center overflow-hidden p-3"
-    >
-      <div
-        className="rounded-md overflow-hidden shadow-2xl border border-[#213D62]/15 bg-[#FFFDF7]"
-        style={{ width: stageW * scale, height: stageH * scale }}
+    <div ref={wrapperRef} className="w-full h-full relative overflow-hidden bg-[#E9E4D8]">
+      <Stage
+        ref={stageRef}
+        width={viewSize.width}
+        height={viewSize.height}
+        scaleX={zoom}
+        scaleY={zoom}
+        x={pan.x}
+        y={pan.y}
+        draggable={!readOnly}
+        onDragEnd={(e) => {
+          if (e.target === e.target.getStage()) {
+            setPan({ x: e.target.x(), y: e.target.y() })
+          }
+        }}
+        onWheel={handleWheel}
+        onMouseDown={(e) => {
+          if (!readOnly && e.target === e.target.getStage()) onSelect(null)
+        }}
+        onTouchStart={(e) => {
+          if (!readOnly && e.target === e.target.getStage()) onSelect(null)
+        }}
       >
-        <Stage
-          ref={stageRef}
-          width={stageW * scale}
-          height={stageH * scale}
-          scaleX={scale}
-          scaleY={scale}
-          onMouseDown={(e) => {
-            if (!readOnly && e.target === e.target.getStage()) onSelect(null)
-          }}
-          onTouchStart={(e) => {
-            if (!readOnly && e.target === e.target.getStage()) onSelect(null)
-          }}
-        >
-          <BackgroundLayer config={backgroundConfig} />
-          <Layer>
-            {elements.map((el) => {
-              if (el.element_type === 'image') {
-                return (
-                  <ImageNode
-                    key={el.id}
-                    el={el}
-                    isSelected={selectedId === el.id}
-                    onSelect={onSelect}
-                    onChange={onChangeElement}
-                    registerRef={registerRef}
-                    readOnly={readOnly}
-                  />
-                )
-              }
-              if (el.element_type === 'checklist') {
-                return (
-                  <ChecklistNode
-                    key={el.id}
-                    el={el}
-                    onSelect={onSelect}
-                    onChange={onChangeElement}
-                    registerRef={registerRef}
-                    readOnly={readOnly}
-                  />
-                )
-              }
-              if (el.element_type === 'sticker') {
-                return (
-                  <StickerNode
-                    key={el.id}
-                    el={el}
-                    onSelect={onSelect}
-                    onChange={onChangeElement}
-                    registerRef={registerRef}
-                    readOnly={readOnly}
-                  />
-                )
-              }
+        <BackgroundLayer config={backgroundConfig} />
+        <Layer>
+          {elements.map((el) => {
+            if (el.element_type === 'image') {
               return (
-                <TextOrNoteNode
+                <ImageNode
                   key={el.id}
                   el={el}
+                  isSelected={selectedId === el.id}
                   onSelect={onSelect}
                   onChange={onChangeElement}
-                  onDoubleClickText={onDoubleClickText}
                   registerRef={registerRef}
                   readOnly={readOnly}
                 />
               )
-            })}
-            {!readOnly && (
-              <Transformer
-                ref={trRef}
-                rotateEnabled
-                borderStroke="#213D62"
-                anchorStroke="#213D62"
-                anchorFill="#FFFDF7"
-                anchorSize={10}
-                anchorCornerRadius={3}
-                boundBoxFunc={(oldBox, newBox) =>
-                  newBox.width < 28 || newBox.height < 20 ? oldBox : newBox
-                }
+            }
+            if (el.element_type === 'checklist') {
+              return (
+                <ChecklistNode
+                  key={el.id}
+                  el={el}
+                  onSelect={onSelect}
+                  onChange={onChangeElement}
+                  registerRef={registerRef}
+                  readOnly={readOnly}
+                />
+              )
+            }
+            if (el.element_type === 'sticker') {
+              return (
+                <StickerNode
+                  key={el.id}
+                  el={el}
+                  onSelect={onSelect}
+                  onChange={onChangeElement}
+                  registerRef={registerRef}
+                  readOnly={readOnly}
+                />
+              )
+            }
+            return (
+              <TextOrNoteNode
+                key={el.id}
+                el={el}
+                onSelect={onSelect}
+                onChange={onChangeElement}
+                onDoubleClickText={onDoubleClickText}
+                registerRef={registerRef}
+                readOnly={readOnly}
               />
-            )}
-          </Layer>
-        </Stage>
+            )
+          })}
+          {/* Export Page Boundary Guide */}
+          <Rect
+            x={0}
+            y={0}
+            width={stageW}
+            height={stageH}
+            stroke="#213D62"
+            strokeWidth={1.5 / zoom}
+            dash={[8 / zoom, 6 / zoom]}
+            listening={false}
+          />
+          {!readOnly && (
+            <Transformer
+              ref={trRef}
+              rotateEnabled
+              borderStroke="#213D62"
+              anchorStroke="#213D62"
+              anchorFill="#FFFDF7"
+              anchorSize={10}
+              anchorCornerRadius={3}
+              boundBoxFunc={(oldBox, newBox) =>
+                newBox.width < 28 || newBox.height < 20 ? oldBox : newBox
+              }
+            />
+          )}
+        </Layer>
+      </Stage>
+
+      {/* Zoom & Fit HUD */}
+      <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#FFFDF7]/95 border border-[#213D62]/15 shadow-md text-[11px] font-bold text-[#213D62]">
+        <button
+          type="button"
+          onClick={() => setZoom((z) => Math.max(0.25, +(z - 0.12).toFixed(2)))}
+          className="px-1.5 hover:text-[#6FBE4B]"
+          title="Zoom out"
+        >
+          −
+        </button>
+        <span className="min-w-[40px] text-center">{Math.round(zoom * 100)}%</span>
+        <button
+          type="button"
+          onClick={() => setZoom((z) => Math.min(2.5, +(z + 0.12).toFixed(2)))}
+          className="px-1.5 hover:text-[#6FBE4B]"
+          title="Zoom in"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          onClick={() => fitToScreen()}
+          className="pl-2 ml-1 border-l border-[#213D62]/15 hover:text-[#6FBE4B]"
+          title="Fit page to screen"
+        >
+          Fit
+        </button>
       </div>
     </div>
   )

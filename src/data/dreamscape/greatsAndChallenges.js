@@ -1,0 +1,130 @@
+// Dreamscape — "Learn from the Greats / Habits Worth Exploring", Challenges & Reflection Prompts
+
+export const ROLE_MODELS = [
+  {
+    id: 'rm-kalam',
+    name: 'Dr. A.P.J. Abdul Kalam',
+    field: 'Scientist & Educator',
+    knownFor: 'Aerospace scientist, 11th President of India, and lifelong mentor to students.',
+    habit: 'Daily reading, early morning walks, and writing personal reflections & poetry.',
+    lesson: 'Curiosity and humility matter more than titles — keep learning at every age.',
+    experiment: 'Spend 15 minutes this week reading outside your field and write down 1 question.',
+    reflection: 'What would I love to learn purely out of curiosity?',
+    source: 'Documented in Wings of Fire & public speeches',
+  },
+  {
+    id: 'rm-sindhu',
+    name: 'P.V. Sindhu',
+    field: 'Athlete · Badminton',
+    knownFor: 'Two-time Olympic medallist and World Champion.',
+    habit: 'Consistent early-morning court drills, video review of matches, and recovery discipline.',
+    lesson: 'Big podiums are built on unglamorous, repeatable daily practice.',
+    experiment: 'Pick one skill and practise it for 20 minutes, 3 times this week.',
+    reflection: 'Where in my life would consistency beat intensity?',
+    source: 'Documented in Olympic & BWF training interviews',
+  },
+  {
+    id: 'rm-curie',
+    name: 'Marie Curie',
+    field: 'Scientist & Pioneer',
+    knownFor: 'First person to win two Nobel Prizes in two different sciences.',
+    habit: 'Deep, uninterrupted laboratory focus and meticulous notebook keeping.',
+    lesson: 'Stay patient with hard problems that take years, not days.',
+    experiment: 'Do one 45-minute phone-free deep-focus block on a project you care about.',
+    reflection: 'What problem is worth my patient, focused attention?',
+    source: 'Documented in Pierre Curie & Curie Archive',
+  },
+  {
+    id: 'rm-rahman',
+    name: 'A.R. Rahman',
+    field: 'Composer & Creator',
+    knownFor: 'Academy & Grammy Award-winning composer.',
+    habit: 'Late-night quiet studio sessions, blending classical roots with new technology.',
+    lesson: 'Protect quiet creative hours and stay open to unfamiliar sounds and tools.',
+    experiment: 'Try combining two things you love — a traditional skill and a modern tool.',
+    reflection: 'When do I feel most in flow while creating?',
+    source: 'Documented in biographical interviews',
+  },
+  {
+    id: 'rm-sudha',
+    name: 'Sudha Murty',
+    field: 'Engineer, Author & Philanthropist',
+    knownFor: 'First female engineer at TELCO and chairperson of Infosys Foundation.',
+    habit: 'Listening to grassroots stories, simple living, and writing from real-life observation.',
+    lesson: 'Notice everyday needs around you and act on them without waiting for permission.',
+    experiment: 'Ask someone you meet this week about a challenge they face and how you could help.',
+    reflection: 'What small act of service could I start right where I am?',
+    source: 'Documented in Wise and Otherwise & public talks',
+  },
+]
+
+export const CHALLENGE_LIBRARY = [
+  {
+    area: 'Courage & Confidence',
+    emoji: '🦁',
+    items: [
+      { title: 'Speak up in a group', difficulty: 'Gentle', effort: '10 mins' },
+      { title: 'Record a one-minute story', difficulty: 'Gentle', effort: '15 mins' },
+      { title: 'Attend an event alone', difficulty: 'Bold', effort: '2 hours' },
+      { title: 'Try an open mic', difficulty: 'Bold', effort: '1 evening' },
+      { title: 'Initiate a conversation with someone new', difficulty: 'Gentle', effort: '10 mins' },
+    ],
+  },
+  {
+    area: 'Adventure',
+    emoji: '🏔️',
+    items: [
+      { title: 'Plan a sunrise outing', difficulty: 'Gentle', effort: '1 morning' },
+      { title: 'Trek a new peak', difficulty: 'Stretch', effort: '1 day' },
+      { title: 'Camp under the stars', difficulty: 'Stretch', effort: '1 weekend' },
+      { title: 'Visit a place you’ve never explored', difficulty: 'Gentle', effort: '1 afternoon' },
+      { title: 'Learn to swim', difficulty: 'Stretch', effort: '1 month' },
+    ],
+  },
+  {
+    area: 'Learning',
+    emoji: '📚',
+    items: [
+      { title: 'Read 10 pages every day for a week', difficulty: 'Gentle', effort: '7 days' },
+      { title: 'Learn a new digital tool', difficulty: 'Gentle', effort: '2 hours' },
+      { title: 'Build a tiny project', difficulty: 'Stretch', effort: '1 weekend' },
+      { title: 'Teach someone something you learned', difficulty: 'Gentle', effort: '30 mins' },
+      { title: 'Attend a workshop outside your usual field', difficulty: 'Gentle', effort: '2 hours' },
+    ],
+  },
+  {
+    area: 'Creativity',
+    emoji: '🎨',
+    items: [
+      { title: 'Make something with your hands', difficulty: 'Gentle', effort: '1 afternoon' },
+      { title: 'Write a short story', difficulty: 'Gentle', effort: '1 hour' },
+      { title: 'Learn a musical instrument', difficulty: 'Stretch', effort: '1 month' },
+      { title: 'Photograph your neighbourhood', difficulty: 'Gentle', effort: '1 walk' },
+      { title: 'Create something and gift it to someone', difficulty: 'Gentle', effort: '1 weekend' },
+    ],
+  },
+  {
+    area: 'Relationships & Contribution',
+    emoji: '💛',
+    items: [
+      { title: 'Learn the stories of three people you see every day', difficulty: 'Gentle', effort: '1 week' },
+      { title: 'Spend a phone-free evening with family', difficulty: 'Gentle', effort: '1 evening' },
+      { title: 'Write a thank-you note', difficulty: 'Gentle', effort: '15 mins' },
+      { title: 'Help someone achieve a personal goal', difficulty: 'Stretch', effort: '1 month' },
+      { title: 'Volunteer for a cause', difficulty: 'Gentle', effort: '1 Saturday' },
+    ],
+  },
+]
+
+export const REFLECTION_PROMPTS_2 = [
+  'What would I try if nobody laughed?',
+  'Which skill would make me proud by December?',
+  'What do I want to be known for among my friends?',
+  'Where do I want to wake up, just once?',
+  'What would my 12-year-old self ask me to do?',
+  'What am I postponing because I am afraid?',
+  'What would a meaningful year look like?',
+  'What do I want to experience before I turn 30?',
+  'What kind of person do I want to become?',
+  'What would I build if I had the courage to begin?',
+]

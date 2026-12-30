@@ -83,5 +83,5 @@ export const BOARD_FORMATS = [
 ]
 
 export function getFormatById(id) {
-  return BOARD_FORMATS.find((f) => f.id === id) || BOARD_FORMATS[1] // default A4
+  return BOARD_FORMATS.find((f) => f.id === id) || BOARD_FORMATS[4] // default Desktop Wallpaper
 }

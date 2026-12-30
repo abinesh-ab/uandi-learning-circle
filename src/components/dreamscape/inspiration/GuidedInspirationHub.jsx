@@ -8,6 +8,11 @@ import {
   FUTURE_SELF_PROMPTS,
   SAMPLE_BOARDS,
 } from '../../../data/dreamscape/categories'
+import {
+  ROLE_MODELS,
+  CHALLENGE_LIBRARY,
+  REFLECTION_PROMPTS_2,
+} from '../../../data/dreamscape/greatsAndChallenges'
 
 export default function GuidedInspirationHub({ onAddItem, onOpenCanvas, compact = false }) {
   const [selectedCatId, setSelectedCatId] = useState(CREATIVE_CATEGORIES[0].id)
@@ -283,6 +288,83 @@ export default function GuidedInspirationHub({ onAddItem, onOpenCanvas, compact 
               ))}
             </div>
           </section>
+
+          {/* G. Learn from the Greats / Habits Worth Exploring */}
+          <section className="space-y-3">
+            <div>
+              <h2 className="dreamscape-display text-2xl font-bold text-[#213D62]">
+                G. Learn from the Greats — Habits Worth Exploring
+              </h2>
+              <p className="text-xs text-[#30343B]/70 mt-0.5">
+                Documented habits and lessons from diverse fields — adapt what fits your life.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {ROLE_MODELS.map((rm) => (
+                <div key={rm.id} className="dreamscape-paper-card rounded-3xl p-5 bg-[#FFFDF7] space-y-2.5 flex flex-col justify-between">
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#6FBE4B]">{rm.field}</span>
+                    <h3 className="dreamscape-display text-lg font-bold text-[#213D62]">{rm.name}</h3>
+                    <p className="text-[11px] text-[#30343B]/80">{rm.knownFor}</p>
+                    <p className="text-[11px] text-[#213D62] bg-[#F8F5ED] p-2.5 rounded-xl">
+                      <strong>Habit:</strong> {rm.habit}
+                    </p>
+                    <p className="text-[11px] text-[#30343B]/75">
+                      <strong>Try this week:</strong> {rm.experiment}
+                    </p>
+                    <p className="text-[10px] text-[#30343B]/50 italic">{rm.source}</p>
+                  </div>
+                  <button
+                    onClick={() => onAddItem?.({ type: 'note', text: `${rm.name}: ${rm.experiment}`, bgColor: '#F5E6A8' })}
+                    className="w-full py-2 rounded-xl bg-[#213D62]/8 hover:bg-[#213D62] hover:text-white text-[#213D62] text-xs font-bold flex items-center justify-center gap-1 transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add habit to board
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* H. Challenges & Experiences + Reflection Prompts */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <section className="space-y-3">
+              <h2 className="dreamscape-display text-2xl font-bold text-[#213D62]">H. Challenges &amp; Experiences</h2>
+              <div className="space-y-3">
+                {CHALLENGE_LIBRARY.map((grp) => (
+                  <div key={grp.area} className="dreamscape-paper-card rounded-2xl p-4 bg-[#FFFDF7] space-y-2">
+                    <p className="text-xs font-bold text-[#213D62]">{grp.emoji} {grp.area}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {grp.items.map((ch) => (
+                        <button
+                          key={ch.title}
+                          onClick={() => onAddItem?.({ type: 'note', text: `${ch.title} (${ch.effort})`, bgColor: '#E3F0DC' })}
+                          className="px-2.5 py-1 rounded-full bg-[#F8F5ED] hover:bg-[#6FBE4B] hover:text-white text-[11px] font-semibold text-[#213D62] border border-[#213D62]/10 transition-colors"
+                        >
+                          + {ch.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="dreamscape-display text-2xl font-bold text-[#213D62]">I. Reflection &amp; Dream Prompts</h2>
+              <div className="dreamscape-paper-card rounded-3xl p-5 bg-[#DCD5EF]/30 space-y-2">
+                {REFLECTION_PROMPTS_2.map((q) => (
+                  <button
+                    key={q}
+                    onClick={() => onAddItem?.({ type: 'note', text: q, bgColor: '#FFFDF7' })}
+                    className="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FFFDF7]/90 hover:bg-[#FFFDF7] text-xs font-semibold text-[#213D62]"
+                  >
+                    <span>{q}</span>
+                    <Plus className="w-3.5 h-3.5 text-[#6FBE4B] shrink-0" />
+                  </button>
+                ))}
+              </div>
+            </section>
+          </div>
         </>
       )}
     </div>
