@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Stage, Layer, Rect, Image as KonvaImage, Text, Group, Line, Circle, Transformer } from 'react-konva'
 import { CANVAS_WIDTH, CANVAS_HEIGHT } from '../../../utils/canvasSerialization'
+import { getFormatById } from '../../../data/dreamscape/formats'
 
 // Safe CORS-aware image loader so PNG/PDF export never gets tainted
 function useCrossOriginImage(src) {
@@ -434,12 +435,17 @@ export default function CanvasStage({
   stageRef,
   elements,
   backgroundConfig,
+  formatId = 'desktop',
   selectedId,
   onSelect,
   onChangeElement,
   onDoubleClickText,
   readOnly = false,
 }) {
+  const fmt = getFormatById(formatId)
+  const stageW = formatId === 'desktop' ? CANVAS_WIDTH : fmt.stageWidth
+  const stageH = formatId === 'desktop' ? CANVAS_HEIGHT : fmt.stageHeight
+
   const wrapperRef = useRef(null)
   const trRef = useRef(null)
   const nodeRefs = useRef({})
@@ -451,13 +457,13 @@ export default function CanvasStage({
       const rect = wrapperRef.current.getBoundingClientRect()
       const maxW = Math.max(280, rect.width - 24)
       const maxH = Math.max(220, rect.height - 24)
-      const next = Math.min(maxW / CANVAS_WIDTH, maxH / CANVAS_HEIGHT, 1)
+      const next = Math.min(maxW / stageW, maxH / stageH, 1)
       setScale(next)
     }
     compute()
     window.addEventListener('resize', compute)
     return () => window.removeEventListener('resize', compute)
-  }, [])
+  }, [stageW, stageH])
 
   useEffect(() => {
     const tr = trRef.current
@@ -483,12 +489,12 @@ export default function CanvasStage({
     >
       <div
         className="rounded-md overflow-hidden shadow-2xl border border-[#213D62]/15 bg-[#FFFDF7]"
-        style={{ width: CANVAS_WIDTH * scale, height: CANVAS_HEIGHT * scale }}
+        style={{ width: stageW * scale, height: stageH * scale }}
       >
         <Stage
           ref={stageRef}
-          width={CANVAS_WIDTH * scale}
-          height={CANVAS_HEIGHT * scale}
+          width={stageW * scale}
+          height={stageH * scale}
           scaleX={scale}
           scaleY={scale}
           onMouseDown={(e) => {

@@ -49,6 +49,7 @@ import {
 } from '../../../data/dreamscape/backgrounds'
 import { DREAMSCAPE_STICKERS, STICKER_CATEGORIES } from '../../../data/dreamscape/stickers'
 import { DREAM_BREAKDOWNS } from '../../../data/dreamscape/categories'
+import { BOARD_FORMATS } from '../../../data/dreamscape/formats'
 import { friendlyErrorMessage } from '../../../utils/dreamscapePermissions'
 
 export default function OpenVisionBoardEditor({
@@ -77,6 +78,7 @@ export default function OpenVisionBoardEditor({
     board?.background_config || { type: 'paper', color: '#F8F5ED', pattern: 'dots' }
   )
   const [isProtected, setIsProtected] = useState(Boolean(board?.is_protected))
+  const [formatId, setFormatId] = useState(board?.format || 'a4')
   const [currentPassword, setCurrentPassword] = useState(unlockedPassword || '')
   const [boardId, setBoardId] = useState(board?.id || null)
 
@@ -340,7 +342,7 @@ export default function OpenVisionBoardEditor({
   const handleExportPNG = async () => {
     setExportOpen(false)
     try {
-      await exportStageAsPNG(stageRef, title)
+      await exportStageAsPNG(stageRef, title, formatId)
       notify('Downloaded PNG ✨')
     } catch {
       notify('Export failed — an external photo may block downloads.')
@@ -350,7 +352,7 @@ export default function OpenVisionBoardEditor({
   const handleExportPDF = async () => {
     setExportOpen(false)
     try {
-      await exportStageAsPDF(stageRef, title)
+      await exportStageAsPDF(stageRef, title, formatId)
       notify('Downloaded PDF ✨')
     } catch {
       notify('PDF export failed.')
@@ -472,6 +474,21 @@ export default function OpenVisionBoardEditor({
 
         {/* Right actions */}
         <div className="flex items-center gap-1.5 shrink-0">
+          {!readOnly && (
+            <select
+              value={formatId}
+              onChange={(e) => setFormatId(e.target.value)}
+              aria-label="Board ratio"
+              title="Change board size & ratio"
+              className="px-2 py-1.5 rounded-xl bg-[#F8F5ED] border border-[#213D62]/15 text-[11px] font-bold text-[#213D62] focus:outline-none cursor-pointer"
+            >
+              {BOARD_FORMATS.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.emoji} {f.name}
+                </option>
+              ))}
+            </select>
+          )}
           {!readOnly && (
             <button
               onClick={() => { elState.setSelectedId(null); setPreviewMode((p) => !p) }}
@@ -752,6 +769,7 @@ export default function OpenVisionBoardEditor({
             stageRef={stageRef}
             elements={elState.elements}
             backgroundConfig={backgroundConfig}
+            formatId={formatId}
             selectedId={previewMode || readOnly ? null : elState.selectedId}
             onSelect={elState.setSelectedId}
             onChangeElement={(id, patch) => elState.updateElement(id, patch, true)}

@@ -11,6 +11,7 @@ export const STICKER_CATEGORIES = [
   'Creativity',
   'Nature',
   'Celebration',
+  'Stamps',
   'Tape',
 ]
 
@@ -81,4 +82,12 @@ export const DREAMSCAPE_STICKERS = [
   { id: 'tape-lavender', label: 'Lavender Tape', category: 'Tape', kind: 'tape', color: '#DCD5EF', keywords: 'washi strip purple' },
   { id: 'tape-green', label: 'Sage Tape', category: 'Tape', kind: 'tape', color: '#C6E4B8', keywords: 'washi strip green' },
   { id: 'tape-navy', label: 'Navy Tape', category: 'Tape', kind: 'tape', color: '#213D62', keywords: 'washi strip blue' },
+
+  // Stamps
+  { id: 'stamp-first', label: 'First time!', category: 'Stamps', glyph: '🌟 First time!', kind: 'doodle', color: '#213D62', keywords: 'stamp first new' },
+  { id: 'stamp-scared', label: 'Scared, did it', category: 'Stamps', glyph: '🦁 Scared, did it', kind: 'doodle', color: '#D97706', keywords: 'stamp brave courage' },
+  { id: 'stamp-level', label: 'Level up', category: 'Stamps', glyph: '🚀 Level up', kind: 'doodle', color: '#6FBE4B', keywords: 'stamp growth level' },
+  { id: 'stamp-ask', label: 'Ask me how', category: 'Stamps', glyph: '💬 Ask me how', kind: 'doodle', color: '#2563EB', keywords: 'stamp story' },
+  { id: 'stamp-going', label: 'Still going', category: 'Stamps', glyph: '🌱 Still going', kind: 'doodle', color: '#6FBE4B', keywords: 'stamp progress' },
+  { id: 'stamp-done', label: 'Dream done', category: 'Stamps', glyph: '✅ Dream done', kind: 'doodle', color: '#E11D48', keywords: 'stamp done complete' },
 ]
