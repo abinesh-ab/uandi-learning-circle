@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react'
 import { Lock } from 'lucide-react'
 import { LCProvider, useLC } from './context/LCContext'
 import TopNavbar from './components/layout/TopNavbar'
@@ -13,11 +13,20 @@ import DecksMode from './components/decks/DecksMode'
 import { deckConfig } from './data/data'
 import { useFullscreen } from './hooks/useFullscreen'
 
+const SharedBoardViewer = lazy(() => import('./components/dreamscape/SharedBoardViewer'))
+
 // ── Inner App — consumes LCContext ────────────────────────────
 function AppInner() {
   const { activeLc } = useLC()
 
   const [activeMode, setActiveMode] = useState('home')
+  const [sharedToken, setSharedToken] = useState(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('dreamscapeShare') || null
+    } catch {
+      return null
+    }
+  })
   const [activeDeck, setActiveDeck] = useState('deck-aug20')
   const [currentSlide, setCurrentSlide] = useState(1)
   const [aug13LockedSlides, setAug13LockedSlides] = useState(new Set([4]))
@@ -187,6 +196,21 @@ function AppInner() {
             navigate={navigate}
           />
         </div>
+      )}
+
+      {/* Read-only Shared Vision Board Link Viewer */}
+      {sharedToken && (
+        <Suspense fallback={null}>
+          <SharedBoardViewer
+            token={sharedToken}
+            onExit={() => {
+              setSharedToken(null)
+              const url = new URL(window.location.href)
+              url.searchParams.delete('dreamscapeShare')
+              window.history.replaceState(null, '', url.toString())
+            }}
+          />
+        </Suspense>
       )}
 
       {/* Mode: Activities — Universal, no LC filter */}

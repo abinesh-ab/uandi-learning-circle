@@ -1,12 +1,15 @@
-import { useState, useRef, useCallback } from 'react'
+import { useState, useRef, useCallback, lazy, Suspense } from 'react'
 import confetti from 'canvas-confetti'
 import { jamQuestions, activitiesList } from '../../data/activitiesData'
 import { Lock } from 'lucide-react'
 import CineClueArena from './cineclue/CineClueArena'
 
+const DreamscapeLayout = lazy(() => import('../dreamscape/DreamscapeLayout'))
+
 const TABS = [
   { id: 'spin-jam',  label: '🎡 Spin & Jam' },
-  { id: 'cineclue', label: '🎬 CineClue' },
+  { id: 'cineclue',  label: '🎬 CineClue' },
+  { id: 'dreamscape', label: '✨ Vision Board Builder' },
 ]
 
 export default function ActivitiesPage({ spinJamUnlocked = false, onRequestUnlockSpinJam }) {
@@ -191,6 +194,20 @@ export default function ActivitiesPage({ spinJamUnlocked = false, onRequestUnloc
       {activeTab === 'cineclue' && (
         <div className="max-w-4xl mx-auto">
           <CineClueArena />
+        </div>
+      )}
+
+      {activeTab === 'dreamscape' && (
+        <div className="-mx-4 sm:-mx-6 rounded-3xl overflow-hidden border border-[#213D62]/12 shadow-sm">
+          <Suspense
+            fallback={
+              <div className="py-20 text-center text-sm font-bold text-[#213D62] bg-[#F8F5ED]">
+                Opening Dreamscape…
+              </div>
+            }
+          >
+            <DreamscapeLayout />
+          </Suspense>
         </div>
       )}
     </div>
