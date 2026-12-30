@@ -37,43 +37,43 @@ function useCrossOriginImage(src) {
   return img
 }
 
-function BackgroundLayer({ config }) {
+function BackgroundLayer({ config, width = CANVAS_WIDTH, height = CANVAS_HEIGHT }) {
   const bg = config || { type: 'paper', color: '#F8F5ED', pattern: 'dots' }
   const elements = []
 
   if (bg.pattern === 'dots') {
-    for (let x = 28; x < CANVAS_WIDTH; x += 36) {
-      for (let y = 28; y < CANVAS_HEIGHT; y += 36) {
+    for (let x = 28; x < width; x += 36) {
+      for (let y = 28; y < height; y += 36) {
         elements.push(<Circle key={`d-${x}-${y}`} x={x} y={y} radius={1.3} fill="rgba(33,61,98,0.12)" listening={false} />)
       }
     }
   } else if (bg.pattern === 'grid') {
-    for (let x = 0; x <= CANVAS_WIDTH; x += 40) {
-      elements.push(<Line key={`gx-${x}`} points={[x, 0, x, CANVAS_HEIGHT]} stroke="rgba(33,61,98,0.08)" strokeWidth={1} listening={false} />)
+    for (let x = 0; x <= width; x += 40) {
+      elements.push(<Line key={`gx-${x}`} points={[x, 0, x, height]} stroke="rgba(33,61,98,0.08)" strokeWidth={1} listening={false} />)
     }
-    for (let y = 0; y <= CANVAS_HEIGHT; y += 40) {
-      elements.push(<Line key={`gy-${y}`} points={[0, y, CANVAS_WIDTH, y]} stroke="rgba(33,61,98,0.08)" strokeWidth={1} listening={false} />)
+    for (let y = 0; y <= height; y += 40) {
+      elements.push(<Line key={`gy-${y}`} points={[0, y, width, y]} stroke="rgba(33,61,98,0.08)" strokeWidth={1} listening={false} />)
     }
   } else if (bg.pattern === 'lines') {
-    for (let y = 56; y < CANVAS_HEIGHT; y += 36) {
-      elements.push(<Line key={`ln-${y}`} points={[0, y, CANVAS_WIDTH, y]} stroke="rgba(33,61,98,0.11)" strokeWidth={1} listening={false} />)
+    for (let y = 56; y < height; y += 36) {
+      elements.push(<Line key={`ln-${y}`} points={[0, y, width, y]} stroke="rgba(33,61,98,0.11)" strokeWidth={1} listening={false} />)
     }
-    elements.push(<Line key="margin" points={[86, 0, 86, CANVAS_HEIGHT]} stroke="rgba(225,29,72,0.18)" strokeWidth={1.5} listening={false} />)
+    elements.push(<Line key="margin" points={[86, 0, 86, height]} stroke="rgba(225,29,72,0.18)" strokeWidth={1.5} listening={false} />)
   } else if (bg.pattern === 'stars') {
     const pts = [
-      [110, 90], [280, 140], [450, 70], [720, 95], [960, 120], [1110, 80],
-      [90, 310], [340, 290], [640, 240], [890, 320], [1130, 290],
-      [140, 560], [390, 620], [610, 590], [880, 670], [1080, 540],
-      [210, 720], [510, 740], [780, 710], [1020, 730],
+      [0.09, 0.11], [0.23, 0.18], [0.38, 0.09], [0.6, 0.12], [0.8, 0.15], [0.92, 0.1],
+      [0.08, 0.39], [0.28, 0.36], [0.53, 0.3], [0.74, 0.4], [0.94, 0.36],
+      [0.12, 0.7], [0.33, 0.78], [0.51, 0.74], [0.73, 0.84], [0.9, 0.68],
+      [0.18, 0.9], [0.43, 0.92], [0.65, 0.89], [0.85, 0.91],
     ]
-    pts.forEach(([x, y], i) => {
-      elements.push(<Circle key={`st-${i}`} x={x} y={y} radius={i % 3 === 0 ? 2.5 : 1.5} fill="rgba(245,230,168,0.75)" listening={false} />)
+    pts.forEach(([px, py], i) => {
+      elements.push(<Circle key={`st-${i}`} x={px * width} y={py * height} radius={i % 3 === 0 ? 2.5 : 1.5} fill="rgba(245,230,168,0.75)" listening={false} />)
     })
   }
 
   return (
     <Layer listening={false}>
-      <Rect x={0} y={0} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} fill={bg.color || '#F8F5ED'} />
+      <Rect x={0} y={0} width={width} height={height} fill={bg.color || '#F8F5ED'} />
       {elements}
     </Layer>
   )
@@ -538,7 +538,7 @@ export default function CanvasStage({
           if (!readOnly && e.target === e.target.getStage()) onSelect(null)
         }}
       >
-        <BackgroundLayer config={backgroundConfig} />
+        <BackgroundLayer config={backgroundConfig} width={stageW} height={stageH} />
         <Layer>
           {elements.map((el) => {
             if (el.element_type === 'image') {
