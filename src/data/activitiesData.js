@@ -86,15 +86,6 @@ export const activitiesList = [
     badge: 'NEW 🎬',
   },
   {
-    id: 'dreamscape',
-    title: 'Vision Board Builder ✨',
-    icon: '🎨',
-    category: 'Dreamscape',
-    desc: 'Dream bigger, visualise your ambitions and turn your intentions into action.',
-    isLocked: false,
-    badge: 'NEW ✨',
-  },
-  {
     id: 'debate',
     title: 'Debate & Perspectives',
     icon: '💬',
